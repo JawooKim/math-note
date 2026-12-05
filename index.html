@@ -398,11 +398,11 @@ sim:{one:'닮음 = 사진 확대·축소. 모양은 같고 크기만 달라요',
  base:[['2 : 3 = x : 9에서 x는?','6'],['4 : 6을 가장 간단히 하면?','2 : 3']],
  say:'닮음비가 2배일 때 넓이가 왜 4배가 되는지 모눈종이 그림으로 설명해 볼래?'},
 pyth:{one:'직각삼각형에서 짧은 두 변을 각각 제곱해 더하면 가장 긴 변(빗변)의 제곱',
- w:[['빗변','직각 맞은편에 있는 <b>가장 긴 변</b>'],['a² + b² = c²','짧은 변² + 짧은 변² = 빗변²'],['제곱','같은 수를 두 번 곱하기 (3² = 9)'],['√ (루트)','제곱하기 전의 수로 되돌리기 (√25 = 5)']],
+ w:[['빗변','직각 맞은편에 있는 <b>가장 긴 변</b>'],['a² + b² = c²','짧은 변² + 짧은 변² = 빗변²'],['제곱','같은 수를 두 번 곱하기 (3² = 9)'],['거꾸로 찾기','□² = 25이면 □ = 5 (제곱해서 그 수가 되는 양수 찾기)']],
  hand:'모눈종이에 가로 3칸, 세로 4칸인 직각삼각형을 그리고 각 변에 정사각형을 붙여 봐요. 9칸 + 16칸 = 25칸. 자로 빗변을 재면 5칸이에요.',
- ex:['짧은 두 변이 6, 8이면','제곱하기: 36, 64','더하기: 36 + 64 = 100 (빗변의 제곱)','빗변 = √100 = 10','(6, 8, 10)은 (3, 4, 5)를 2배 한 묶음이에요!'],
- q:'빗변이 13, 한 변이 5인 직각삼각형의 나머지 한 변은?',s:['빗변을 알고 있으면 제곱해서 [[빼기]]','13² − 5² = 169 − [[25]] = [[144]]','나머지 변 = √144 = [[12]]'],
- base:[['7² = ?','49'],['√81 = ?','9'],['√8을 간단히 하면?','2√2']],
+ ex:['짧은 두 변이 6, 8이면','제곱하기: 36, 64','더하기: 36 + 64 = 100 (빗변의 제곱)','제곱해서 100이 되는 수 → 빗변 = 10','(6, 8, 10)은 (3, 4, 5)를 2배 한 묶음이에요!'],
+ q:'빗변이 13, 한 변이 5인 직각삼각형의 나머지 한 변은?',s:['빗변을 알고 있으면 제곱해서 [[빼기]]','13² − 5² = 169 − [[25]] = [[144]]','제곱해서 144가 되는 수 → 나머지 변 = [[12]]'],
+ base:[['7² = ?','49'],['□² = 81이면 □는? (□ > 0)','9'],['13²은?','169']],
  say:'길이를 그냥 더하면 안 되고 제곱해서 더해야 하는 이유를 모눈종이 그림으로 말해 볼래?'}};
 const LZ={};const STG=['','따라 쓰기','한 칸 비우기','두 칸 비우기','혼자 풀기'];
 const blankBtn=a=>`<button class="blank" data-bl="${esc(a)}" aria-label="눌러서 답 보기">?</button>`;
@@ -488,10 +488,10 @@ s1:['닮음비 m : n과 넓이·부피','넓이 → <b>제곱</b>, 부피 → <b
 s2:['<b>DE ∥ BC</b>','AD : <b>AB</b> = DE : BC (AB = AD + DB)','AD : DB를 쓰면 틀려요'],
 s3:['두 변의 <b>중점</b>을 연결','중점끼리 이은 선분 = 나머지 변의 <b>절반</b>, 평행','BC = 12 → MN = 6'],
 s4:['<b>무게중심</b> G','중선을 꼭짓점부터 <b>2 : 1</b>, 넓이는 <b>6등분</b>','AD = 9 → AG = 6, GD = 3'],
-s5:['직각삼각형에서 수선 AH','AH² = BH × CH (또는 AB² = BH × BC)','AH²을 구한 뒤 √ 하기'],
-y1:['직각삼각형 두 변 → 나머지 변','빗변 구하기 → 제곱해서 <b>더하고</b> √, 다른 변 → 제곱해서 <b>빼고</b> √','길이를 그냥 더하거나 빼면 틀려요'],
+s5:['직각삼각형에서 수선 AH','AH² = BH × CH (또는 AB² = BH × BC)','AH²의 값을 답으로 쓰지 말고, 제곱해서 그 값이 되는 수를 찾기'],
+y1:['직각삼각형 두 변 → 나머지 변','빗변 구하기 → 제곱해서 <b>더하기</b>, 다른 변 → 제곱해서 <b>빼기</b>. 마지막에 제곱해서 그 값이 되는 수 찾기','길이를 그냥 더하거나 빼면 틀려요'],
 y2:['직각삼각형인 것 고르기','(가장 긴 변)² = (나머지 두 변)²의 합인지 확인','(3, 4, 5), (5, 12, 13), (8, 15, 17) 외우기'],
-y3:['세 변 위의 <b>정사각형 넓이</b>','작은 두 넓이의 합 = 큰 넓이 (이미 제곱된 값이라 √ 안 해요)','9 + 16 = 25'],
+y3:['세 변 위의 <b>정사각형 넓이</b>','작은 두 넓이의 합 = 큰 넓이 (넓이는 이미 제곱된 값이라 그대로 더해요)','9 + 16 = 25'],
 y4:['사다리·직사각형 대각선','숨은 <b>직각삼각형</b>을 찾고 빗변 확인 후 a² + b² = c²','사다리가 빗변']};
 let CR={id:null};
 const crSt=id=>S.cram[id]||{s:0};
@@ -507,8 +507,10 @@ function crGrade(){const p=CR.p,c=p.ch[CR.pk],ok=!!c.ok,id=CR.id,st=S.cram[id]=O
 const dots=n=>[0,1,2].map(i=>`<span style="color:${i<n?'var(--blue)':'var(--line)'};font-size:22px">●</span>`).join('');
 function crCard(g){const c=PC[g.id]||['','',''];return`<div class="pcard"><div class="pc1"><span class="sub">이런 게 보이면</span><b>${c[0]}</b></div><div class="pc2"><span class="sub">이렇게 해요</span><b>${c[1]}</b></div><div class="trap"><b>예시·함정</b><br>${c[2]}</div></div>`}
 function crRow(g){const st=crSt(g.id),m=mast(g.id);return`<div class="qitem"><span>${st.ok?'<b style="color:var(--blue)">✓</b> ':''}${g.n.replace('★ ','')}<br><span class="sub">${UN[g.u]} · ${['','하','중','중상'][g.lv]} · ${st.ok?'확보 완료':`연속 정답 ${st.s||0}/3`}${m===null?'':' · 정답률 '+m+'%'}</span></span><a class="btn ${st.ok?'':'pri'}" href="#cram?${g.id}">${st.ok?'다시 확인':'시작'}</a></div>`}
+let CRARG=false;
 function vCram(arg){
-  if(arg&&GI[arg]&&arg!==CR.id)crStart(arg);
+  if(CRARG)arg=null;else if(arg)CRARG=true;
+  if(arg&&GI[arg])crStart(arg);
   if(arg==='next'){const n=crNext();if(n)crStart(n.id);else CR={id:null}}
   if(arg==='list')CR={id:null};
   const sure=crSure(),done=sure.filter(g=>crSt(g.id).ok).length,dd=S.exam?diff(today(),S.exam):null;
@@ -850,11 +852,12 @@ function vPlan(){const t=today(),pl=planDays();return `<div class="g2"><div><h2>
 function render(){const h=(location.hash||'#home').slice(1),[r0,arg]=h.split('?'),r=route();head();const v=$('#view');
   v.innerHTML=r==='home'?vHome():r==='learn'?vLearn():r==='practice'?vPractice(arg):r==='review'?vReview():r==='exam'?vExam():r==='ask'?vAsk():r==='cram'?vCram(arg):vPlan();
   if(r==='exam'&&E.st==='run')tick();
-  if(r==='cram'&&arg)history.replaceState(null,'','#cram');
+  const rs=u=>{try{history.replaceState(null,'',u)}catch(e){}};
+  if(r==='cram'&&arg)rs('#cram');
   if(r0==='plan-note')$('#note')?.focus();
-  if(r==='practice'&&arg)history.replaceState(null,'','#practice');
+  if(r==='practice'&&arg)rs('#practice');
   afterRender(r)}
-window.addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{CRARG=false;render();scrollTo(0,0)});
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.ck!==undefined){const d=today(),a=S.checks[d]||(S.checks[d]=[]),i=+t.dataset.ck;t.checked?a.includes(i)||a.push(i):a.splice(a.indexOf(i),1);save()}
   if(t.id==='only'){P.only=t.checked;render()}
