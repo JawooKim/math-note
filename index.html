@@ -96,6 +96,47 @@ ul.tight{padding-left:1.2em;margin:.4em 0}ul.tight li{margin:.25em 0}
 .ckl label{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
 .ckl input{width:22px;height:22px;flex:none;accent-color:var(--blue)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 18px;margin-top:8px}
+.prow{display:grid;grid-template-columns:2em repeat(5,1fr);gap:4px;align-items:center;padding:3px 4px;border-radius:8px}
+.prow b{font-variant-numeric:tabular-nums;text-align:right;padding-right:4px}
+.prow.ok{background:var(--bluebg)}.prow.bad{background:var(--redbg)}
+.pa{min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:8px;font-size:18px;color:inherit}
+.pa.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pa.right{outline:2px solid var(--blue);outline-offset:-2px}
+#print{display:none}
+@media print{
+ @page{size:A4;margin:12mm 11mm}
+ html,body{background:#fff!important;color:#000!important}
+ body>*:not(#print){display:none!important}
+ #print{display:block!important;font-size:10.5pt;line-height:1.55;color:#000}
+ #print .ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2pt solid #000;padding-bottom:2mm;margin-bottom:3mm}
+ #print .pt{font-family:"Do Hyeon",sans-serif;font-size:18pt}
+ #print .psub{font-size:9.5pt;margin:1mm 0}
+ #print .pcode{border:1pt solid #000;padding:1.5mm 3mm;font-size:8.5pt;text-align:center}
+ #print .pcode b{display:block;font-size:13pt;letter-spacing:.06em}
+ #print .pinfo{border-collapse:collapse;margin:0 0 2mm;font-size:9.5pt}
+ #print .pinfo td{border:0.6pt solid #000;padding:1.5mm 2.5mm}
+ #print .pinfo .pblank{width:30mm}
+ #print .pnote{font-size:8.5pt;color:#333;margin:0 0 3mm}
+ #print .pcols{columns:2;column-gap:7mm;column-rule:0.4pt solid #888}
+ #print .pq{break-inside:avoid;padding-top:2mm}
+ #print .pqh{margin-bottom:1.5mm}
+ #print .pfig{display:block;width:58mm;height:auto;margin:1mm auto}
+ #print .pfig line{stroke:#000;stroke-width:1.6}
+ #print .pfig text{fill:#000;font-size:15px}
+ #print .pch{display:flex;flex-wrap:wrap;gap:0.5mm 5mm;margin:1mm 0}
+ #print .pspace{height:26mm}
+ #print .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.9em}
+ #print .fr i{font-style:normal}#print .fr i:first-child{border-bottom:0.6pt solid #000}
+ #print .pans{break-before:page}
+ #print .pomr{border-collapse:collapse;margin:3mm 0;font-size:12pt}
+ #print .pomr td{border:0.6pt solid #000;padding:1.6mm 4.5mm;text-align:center}
+ #print .pself{border:0.8pt dashed #000;padding:3mm;margin-top:4mm;font-size:10pt;line-height:1.9}
+ #print .pkey{width:100%;border-collapse:collapse;font-size:9pt}
+ #print .pkey th,#print .pkey td{border:0.5pt solid #000;padding:1.2mm 2mm;vertical-align:top;text-align:left}
+ #print .pkey tr{break-inside:avoid}
+ #print .pkey th,#print .pkey td:first-child,#print .pkey td:nth-child(2){white-space:nowrap}
+}
 .ezd summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
 .tl{display:grid;gap:2px}
 .tl button{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:8px;text-align:left;border:0;background:none;padding:9px 8px;border-radius:8px;align-items:center;min-height:44px}
@@ -199,6 +240,7 @@ textarea{min-height:90px;resize:vertical}
 <input type="file" id="acam" accept="image/*" capture="environment" hidden>
 <input type="file" id="apick" accept="image/*" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="print" aria-hidden="true"></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -280,7 +322,7 @@ const G=[
 const GI=Object.fromEntries(G.map(g=>[g.id,g]));
 
 /* ---------- 저장: 이 기기(localStorage) + 클라우드(db) ---------- */
-const DEF={v:2,ts:0,name:'',exam:'2026-12-16',range:['quad','sim','pyth'],goal:10,stats:{},wrong:[],log:{},mocks:[],notes:{},checks:{},qs:[],cram:{}};
+const DEF={v:2,ts:0,name:'',exam:'2026-12-16',range:['quad','sim','pyth'],goal:10,stats:{},wrong:[],log:{},mocks:[],notes:{},checks:{},qs:[],cram:{},pg:[]};
 const loadS=o=>{const s=Object.assign(structuredClone(DEF),o||{});if(!Array.isArray(s.range)||!s.range.length)s.range=DEF.range.slice();s.range=s.range.filter(u=>UN[u]);if(!s.range.length)s.range=DEF.range.slice();delete s.ranges;delete s.subj;return s};
 let S;try{S=loadS(JSON.parse(localStorage.getItem('m22')||'null'))}catch(e){S=loadS()}
 const SV={st:'wait',db:null,writing:false,again:false,ro:false};
@@ -554,7 +596,8 @@ function vReview(){
 
 /* ---------- 실전모의 ---------- */
 let E={st:'idle'};
-function buildExam(N,min){const us=UO.filter(u=>S.range.includes(u)),per=Math.floor(N/us.length);let rem=N-per*us.length,out=[];us.forEach(u=>{const k=per+(rem-->0?1:0),gs=shuf(G.filter(g=>g.u===u)),pk=[];for(let i=0;i<k;i++)pk.push(gs[i%gs.length]);pk.sort((a,b)=>a.lv-b.lv).forEach(g=>out.push({id:g.id,p:g.f()}))});E={st:'run',q:out,pk:out.map(()=>null),end:Date.now()+min*60e3,min};clearInterval(window._t);window._t=setInterval(tick,1000)}
+function pickExam(N,us){const per=Math.floor(N/us.length);let rem=N-per*us.length,out=[];us.forEach(u=>{const k=per+(rem-->0?1:0),gs=shuf(G.filter(g=>g.u===u)),pk=[];for(let i=0;i<k;i++)pk.push(gs[i%gs.length]);pk.sort((a,b)=>a.lv-b.lv).forEach(g=>out.push({id:g.id,p:g.f()}))});return out}
+function buildExam(N,min){const out=pickExam(N,UO.filter(u=>S.range.includes(u)));E={st:'run',q:out,pk:out.map(()=>null),end:Date.now()+min*60e3,min};clearInterval(window._t);window._t=setInterval(tick,1000)}
 function tick(){const el=$('#tleft');const r=Math.max(0,E.end-Date.now());if(el)el.textContent=`${Math.floor(r/60e3)}:${p2(Math.floor(r%60e3/1e3))}`;if(r<=0&&E.st==='run')submitExam()}
 function submitExam(){clearInterval(window._t);let c=0;const by={};E.q.forEach((x,i)=>{const ch=x.p.ch[E.pk[i]],ok=!!(ch&&ch.ok);if(ok)c++;record(x.id,ok);const u=GI[x.id].u;by[u]=by[u]||[0,0];by[u][1]++;if(ok)by[u][0]++;if(!ok)addWrong(x.id,x.p,ch?ch.v:'(무응답)',ch?ch.w:'풀지 못했어요. 시간 배분을 점검해요.')});const sc=Math.round(c/E.q.length*100);S.mocks.push({date:today(),score:sc,n:E.q.length,c});E={...E,st:'done',sc,c,by};save();if(pendingRender)pendingRender=false;render();scrollTo(0,0)}
 function vExam(){
@@ -564,8 +607,45 @@ function vExam(){
   <div class="g2e"><div><h2>실전모의</h2><p>시험 범위(${S.range.map(u=>UN[u]).join(', ')}) 안에서 매번 새 숫자로 문제를 만들어요. 위례중 시험처럼 <b>단원 순서대로, 단원 안에서는 쉬운 문제부터</b> 나와요.</p>
   <div class="loop" style="margin-top:14px"><div><b>진단 테스트</b>10문항 · 20분. 처음 시작할 때, 약점을 찾을 때.<p><button class="btn" data-start="10">진단 시작</button></p></div><div><b>실전 모의고사</b>20문항 · 45분. 시험 3일 전과 전날.<p><button class="btn pri" data-start="20">실전 시작</button></p></div></div>
   <p class="note" style="margin-top:10px">문항당 약 2분. 막히면 넘어갔다가 마지막에 돌아오세요(2025 중간은 마지막 20~22번에 어려운 문제가 몰려 있었어요).</p></div>
-  <div><h3>지난 기록</h3>${hist.length?`<table style="width:100%;border-collapse:collapse;margin-top:8px"><thead><tr><th style="text-align:left">날짜</th><th style="text-align:left">종류</th><th style="text-align:right">점수</th><th style="text-align:right">정답</th></tr></thead><tbody>${hist.map(h=>`<tr style="border-top:1px solid var(--line)"><td style="padding:8px 0">${h.date}</td><td>${h.n===10?'진단':'실전'}</td><td style="text-align:right;font-weight:700;color:var(--red)">${h.score}</td><td style="text-align:right">${h.c}/${h.n}</td></tr>`).join('')}</tbody></table>`:'<p class="sub">아직 기록이 없어요. 처음이라면 진단 테스트부터 해 보세요.</p>'}</div></div>`;
+  <div><h3>지난 기록</h3>${hist.length?`<table style="width:100%;border-collapse:collapse;margin-top:8px"><thead><tr><th style="text-align:left">날짜</th><th style="text-align:left">종류</th><th style="text-align:right">점수</th><th style="text-align:right">정답</th></tr></thead><tbody>${hist.map(h=>`<tr style="border-top:1px solid var(--line)"><td style="padding:8px 0">${h.date}</td><td>${h.paper?'종이':h.n===10?'진단':'실전'}</td><td style="text-align:right;font-weight:700;color:var(--red)">${h.score}</td><td style="text-align:right">${h.c}/${h.n}</td></tr>`).join('')}</tbody></table>`:'<p class="sub">아직 기록이 없어요. 처음이라면 진단 테스트부터 해 보세요.</p>'}</div></div>${paperSec()}`;
 }
+
+/* ---------- 종이 시험지: 번호(문항 수·범위·씨앗)로 같은 시험지를 어느 기기에서나 다시 만듦 ---------- */
+const AL='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',PN=[10,20];
+function mkCode(N,range){const m=UO.reduce((a,u,i)=>a|(range.includes(u)?1<<i:0),0);let s=Math.floor(Math.random()*32**4),c=AL[PN.indexOf(N)]+AL[m>>5]+AL[m&31];for(let i=0;i<4;i++){c+=AL[s%32];s=Math.floor(s/32)}return c.slice(0,3)+'-'+c.slice(3)}
+function parseCode(c){c=String(c||'').toUpperCase().replace(/[^0-9A-Z]/g,'');if(c.length!==7)return null;const ix=[...c].map(x=>AL.indexOf(x));if(ix.some(i=>i<0))return null;const N=PN[ix[0]],m=ix[1]*32+ix[2],us=UO.filter((u,i)=>m&(1<<i));if(!N||!us.length||m>=64)return null;let s=0;for(let i=6;i>=3;i--)s=s*32+ix[i];return{N,us,seed:s,code:c.slice(0,3)+'-'+c.slice(3)}}
+function seeded(seed,fn){let a=(seed*2654435761+12345)>>>0;const old=Math.random;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};try{return fn()}finally{Math.random=old}}
+function buildPaper(code){const c=parseCode(code);return c?{...c,qs:seeded(c.seed,()=>pickExam(c.N,c.us))}:null}
+let PG={n:20,code:'',pp:null,ans:[],res:null};
+try{const c=localStorage.getItem('m22paper');if(c){PG.code=c;PG.pp=buildPaper(c)}}catch(e){}
+function loadPaper(code){const pp=buildPaper(code);if(!pp){toast('시험지 번호를 다시 확인해 주세요 (예: B3K-7K2M)');return}PG={...PG,code:pp.code,pp,ans:[],res:null};try{localStorage.setItem('m22paper',pp.code)}catch(e){}render();document.getElementById('paper')?.scrollIntoView()}
+const pmin=N=>N===20?45:20;
+function paperSec(){const pp=PG.pp,r=PG.res,na=pp?pp.qs.filter((x,i)=>PG.ans[i]!=null).length:0;
+  return `<section class="card" id="paper" style="margin-top:24px"><h2>종이 시험지</h2><p>시험지를 <b>인쇄해서 연필로</b> 풀고, 다 풀면 아래에 답을 입력해 채점해요. 결과는 화면 모의고사처럼 기록과 오답노트에 들어가요.</p>
+  <div class="row" style="margin-top:10px"><div class="chips">${PN.map(n=>`<button class="chip ${PG.n===n?'on':''}" data-pn="${n}">${n}문항 · ${pmin(n)}분</button>`).join('')}</div><button class="btn pri" id="pnew">새 시험지 만들기</button></div>
+  <label class="f" for="pcode">시험지 번호 <span class="sub">(인쇄한 시험지 오른쪽 위에 있어요. 다른 기기에서도 같은 번호면 같은 시험지)</span></label>
+  <div class="row"><input type="text" id="pcode" value="${esc(PG.code)}" placeholder="예: B3K-7K2M" autocomplete="off" style="max-width:11em;text-transform:uppercase;letter-spacing:.05em"><button class="btn" id="pload">불러오기</button></div>
+  ${pp?`<div class="formula" style="margin-top:14px"><b>${pp.code}</b> · ${pp.N}문항 · ${pmin(pp.N)}분 · 범위 ${pp.us.map(u=>UN[u]).join(', ')}${S.pg.includes(pp.code)?' · <b style="color:var(--red)">채점 완료한 시험지</b>':''}</div>
+  <div class="row" style="margin-top:10px"><button class="btn pri" data-pp="q">시험지 인쇄</button><button class="btn" data-pp="k">정답지 인쇄 (부모님용)</button></div>
+  <p class="note">인쇄 창에서 ‘PDF로 저장’도 돼요. Claude 앱 안에서 인쇄 창이 안 뜨면 가족 주소(jawookim.github.io/math-note)에서 같은 번호를 불러와 인쇄하세요.</p>
+  <h3 style="margin-top:18px">답 입력 · 채점</h3><p class="sub">아이가 답안 칸에 적은 번호를 눌러요. 안 푼 문제는 비워 두면 돼요.</p>
+  <div class="pgrid">${pp.qs.map((x,i)=>{const ok=r&&x.p.ch[PG.ans[i]]?.ok;return`<div class="prow ${r?(ok?'ok':'bad'):''}"><b>${i+1}</b>${[0,1,2,3,4].map(j=>`<button class="pa ${PG.ans[i]===j?'on':''} ${r&&x.p.ch[j].ok?'right':''}" data-pa="${i}" data-pj="${j}" ${r?'disabled':''} aria-label="${i+1}번 ${j+1}">${CIR[j]}</button>`).join('')}</div>`}).join('')}</div>
+  ${r?`<div class="g2e" style="margin-top:16px"><div><span class="sub">종이 시험 결과</span><div class="big">${r.sc}점</div><p>${pp.N}문항 중 ${r.c}문항 정답. ${r.dup?'이미 채점한 시험지라 기록은 다시 저장하지 않았어요.':`틀린 ${pp.N-r.c}문항은 오답노트에 들어갔어요.`}</p><div class="row"><a class="btn pri" href="#review">오답노트에서 이유 고르기</a><button class="btn" id="pre">답 다시 입력</button></div></div>
+  <div><b>단원별 결과</b>${Object.entries(r.by).map(([u,[c,n]])=>`<div class="mrow"><span>${UN[u]}</span><div class="bar ${c/n<.6?'low':''}"><i style="width:${c/n*100}%"></i></div><b>${c}/${n}</b></div>`).join('')}
+  ${r.wr.length?`<p class="sub" style="margin-top:10px">틀린 문제: ${r.wr.map(i=>`${i+1}번(정답 ${CIR[pp.qs[i].p.ch.findIndex(c=>c.ok)]})`).join(', ')}</p>`:''}</div></div>`:
+  `<button class="btn red" id="pgrade" style="margin-top:12px">채점하기 (${na}/${pp.N} 입력)</button>`}`:''}</section>`}
+function gradePaper(){const pp=PG.pp;let c=0;const by={},wr=[];
+  pp.qs.forEach((x,i)=>{const ch=x.p.ch[PG.ans[i]],ok=!!(ch&&ch.ok),u=GI[x.id].u;by[u]=by[u]||[0,0];by[u][1]++;if(ok){c++;by[u][0]++}else wr.push(i)});
+  const sc=Math.round(c/pp.N*100),dup=S.pg.includes(pp.code);
+  if(!dup){pp.qs.forEach((x,i)=>{const ch=x.p.ch[PG.ans[i]],ok=!!(ch&&ch.ok);record(x.id,ok);if(!ok)addWrong(x.id,x.p,ch?ch.v:'(무응답)',ch?ch.w:'풀지 못했어요. 시간 배분을 점검해요.')});S.mocks.push({date:today(),score:sc,n:pp.N,c,paper:1});S.pg.push(pp.code);S.pg=S.pg.slice(-60);save()}
+  PG.res={sc,c,by,wr,dup};render();document.getElementById('paper')?.scrollIntoView()}
+function paperHTML(pp,key){const head=`<div class="ph"><div><div class="pt">중2-2 수학 ${pp.N===20?'기말 실전 모의고사':'진단 테스트'}${key?' · 정답지':''}</div><div class="psub">범위: ${pp.us.map(u=>UN[u]).join(', ')} · ${pp.N}문항 · ${pmin(pp.N)}분</div></div><div class="pcode">시험지 번호<b>${pp.code}</b></div></div>`;
+  if(key)return head+`<p class="pnote">부모님용입니다. 아이에게 보여 주지 마세요. 채점은 앱 ‘모의 → 종이 시험지’에서 번호를 불러와 답을 입력하면 자동으로 돼요.</p><table class="pkey"><thead><tr><th>번호</th><th>정답</th><th>단원 · 유형</th><th>풀이 요약</th></tr></thead><tbody>${pp.qs.map((x,i)=>{const j=x.p.ch.findIndex(c=>c.ok),g=GI[x.id];return`<tr><td>${i+1}</td><td><b>${CIR[j]}</b> ${choiceText(x.p.ch[j],x.p.u)}</td><td>${UN[g.u]}<br><small>${g.n.replace('★ ','')}</small></td><td><small>${x.p.sol.map(fr).join(' → ')}</small></td></tr>`}).join('')}</tbody></table>`;
+  return head+`<table class="pinfo"><tr><td>이름</td><td class="pblank"></td><td>날짜</td><td class="pblank"></td><td>점수</td><td class="pblank"></td></tr></table><p class="pnote">풀이는 문제 아래 여백에 연필로 쓰고, 끝나면 마지막 장 답안 칸에 답을 옮겨 적어요. 모르는 문제는 표시하고 넘어갔다가 마지막에 돌아와요.</p>
+  <div class="pcols">${pp.qs.map((x,i)=>`<div class="pq"><div class="pqh"><b>${i+1}.</b> ${x.p.q}</div>${x.p.fig||''}<div class="pch">${x.p.ch.map((c,j)=>`<span>${CIR[j]} ${choiceText(c,x.p.u)}</span>`).join('')}</div><div class="pspace"></div></div>`).join('')}</div>
+  <div class="pans"><div class="pt">답안 칸</div><p class="psub">시험지 번호 ${pp.code} · 이름 ______________ · 정답 번호에 ○ 표시</p><table class="pomr">${pp.qs.map((x,i)=>`<tr><td><b>${i+1}</b></td>${[0,1,2,3,4].map(j=>`<td>${CIR[j]}</td>`).join('')}</tr>`).join('')}</table>
+  <div class="pself"><b>다 풀고 스스로 점검</b><br>□ 조건(또는/그리고, 다시 넣는지, 0 포함)에 밑줄을 그었나요?<br>□ 답의 단위(cm, °, cm²)와 형태(분수)를 확인했나요?<br>□ 답안 칸에 옮겨 적은 번호가 시험지와 같나요?</div></div>`}
+function printPaper(key){const pp=PG.pp;if(!pp)return;const el=$('#print');el.innerHTML=paperHTML(pp,key);document.title=`${pp.code} ${key?'정답지':'시험지'}`;setTimeout(()=>{try{window.print()}catch(e){toast('여기서는 인쇄가 막혀 있어요. 가족 주소에서 인쇄해 주세요.')}document.title='중2-2 수학 기말노트'},60)}
 
 /* ---------- 질문하기 (부모 설명 도우미) ---------- */
 /* 흐름: 찍기 → 자르기·보정(그림자 제거·대비) → 1차 '문제 읽기'(사진→글) → 부모 확인·수정 → 2차 '풀이·설명' → 저장 → 오답노트 연계 */
@@ -822,6 +902,7 @@ function mergeS(o){o=loadS(o);const n=S;
   for(const[d,c]of Object.entries(o.log))n.log[d]=Math.max(n.log[d]||0,c);
   const mk=m=>[m.date,m.score,m.n,m.c].join('|'),ms=new Set(n.mocks.map(mk));o.mocks.forEach(m=>{if(!ms.has(mk(m))){n.mocks.push(m);ms.add(mk(m))}});n.mocks.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
   for(const[d,v]of Object.entries(o.notes))if(v&&(!n.notes[d]||(n.notes[d]!==v&&!n.notes[d].includes(v))))n.notes[d]=n.notes[d]&&!v.includes(n.notes[d])?n.notes[d]+' / '+v:v;
+  n.pg=[...new Set([...(n.pg||[]),...(o.pg||[])])].slice(-60);
   for(const[k,v]of Object.entries(o.cram||{})){const c=n.cram[k];if(!c||(v.ok&&!c.ok)||(!c.ok&&(v.s||0)>(c.s||0)))n.cram[k]=v}
   for(const[d,v]of Object.entries(o.checks))n.checks[d]=[...new Set([...(n.checks[d]||[]),...v])];
   const sc=w=>(w.mast?1000:0)+w.n*10+w.box+(w.reason?.5:0),wm=new Map(n.wrong.map(w=>[w.id,w]));o.wrong.forEach(w=>{const c=wm.get(w.id);if(!c||sc(w)>sc(c))wm.set(w.id,w)});
@@ -870,6 +951,7 @@ let noteT;
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='note'){S.notes[today()]=t.value;clearTimeout(noteT);noteT=setTimeout(save,800)}
   if(t.id==='atxt')A.text=t.value;if(t.id==='amy')A.my=t.value;if(t.id==='astk')A.stuck=t.value});
 document.addEventListener('paste',e=>{if(route()!=='ask'||!IMGOK)return;const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(it){e.preventDefault();location.hash='#ask';loadPhoto(it.getAsFile())}});
+document.addEventListener('keydown',e=>{if(e.target.id==='pcode'&&e.key==='Enter'){e.preventDefault();loadPaper(e.target.value);return}});
 document.addEventListener('keydown',e=>{if(route()!=='practice'||/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))return;
   if(!P.gr&&/^[1-5]$/.test(e.key)){P.pk=+e.key-1;render()}else if(!P.gr&&e.key==='Enter'&&P.pk!==null){e.preventDefault();grade()}else if(!P.gr&&(e.key==='h'||e.key==='H')){P.hint=true;render()}else if(P.gr&&(e.key==='n'||e.key==='N'||e.key==='Enter')){e.preventDefault();newProb(P.id);render()}});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(a){e.preventDefault();document.getElementById(a.dataset.jump)?.scrollIntoView({behavior:'smooth'});return}
@@ -880,6 +962,13 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if
   else if(d.c!==undefined&&!P.gr){P.pk=+d.c;render()}
   else if(b.id==='bh'){P.hint=true;render()}
   else if(b.id==='bg'){if(P.pk!==null)grade()}
+  else if(d.pn){PG.n=+d.pn;render();document.getElementById('paper')?.scrollIntoView()}
+  else if(b.id==='pnew')loadPaper(mkCode(PG.n,UO.filter(u=>S.range.includes(u))))
+  else if(b.id==='pload')loadPaper($('#pcode').value)
+  else if(d.pp)printPaper(d.pp==='k')
+  else if(d.pa!==undefined&&PG.pp&&!PG.res){const i=+d.pa,j=+d.pj;PG.ans[i]=PG.ans[i]===j?null:j;const y=scrollY;render();scrollTo(0,y)}
+  else if(b.id==='pgrade'){const na=PG.pp.qs.filter((x,i)=>PG.ans[i]!=null).length;if(na<PG.pp.N&&!b.dataset.sure){b.dataset.sure=1;b.textContent=`안 적은 답 ${PG.pp.N-na}개 · 그래도 채점`;return}gradePaper()}
+  else if(b.id==='pre'){PG.res=null;render();document.getElementById('paper')?.scrollIntoView()}
   else if(d.kc!==undefined&&CR.p&&!CR.gr){CR.pk=+d.kc;render()}
   else if(b.id==='kgo'){crQ();render();scrollTo(0,0)}
   else if(b.id==='kg'){if(CR.pk!==null&&CR.c1&&CR.c2&&!CR.gr)crGrade()}
