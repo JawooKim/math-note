@@ -77,6 +77,18 @@ ul.tight{padding-left:1.2em;margin:.4em 0}ul.tight li{margin:.25em 0}
 .formula{background:var(--bluebg);border-radius:10px;padding:12px 14px}
 .trap{background:var(--redbg);border-radius:10px;padding:12px 14px}
 .trap b{color:var(--red)}
+.ez1{font-family:"Do Hyeon";font-size:22px;line-height:1.45;background:var(--bluebg);border-radius:12px;padding:14px 16px;margin:12px 0 4px}
+.ezh{display:block;margin:14px 0 6px;font-size:16px}
+.ezw{width:100%;border-collapse:collapse;font-size:15px}
+.ezw td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top;line-height:1.55}
+.ezw td:first-child{white-space:nowrap;font-weight:600;color:var(--blue)}
+.fillbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;line-height:1.9}
+.fillbox ol{margin:6px 0 0;padding-left:1.3em}
+.fillv{color:var(--blue)}
+.blank{border:1.5px dashed var(--red);background:var(--redbg);color:var(--red);border-radius:8px;min-width:3.2em;min-height:32px;padding:0 8px;font:inherit;font-weight:600;cursor:pointer}
+.blank.shown{border-style:solid;border-color:var(--blue);background:var(--bluebg);color:var(--blue)}
+.ezd{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.ezd summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
 .tl{display:grid;gap:2px}
 .tl button{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:8px;text-align:left;border:0;background:none;padding:9px 8px;border-radius:8px;align-items:center;min-height:44px}
 .tl button:hover{background:var(--bg)}
@@ -338,8 +350,67 @@ tri:{k:['이등변삼각형: 두 밑각의 크기가 같다','꼭지각의 이�
 quad:{k:['평행사변형: 대변의 길이가 같고, 대각의 크기가 같고, 대각선은 서로를 이등분','이웃한 두 각의 합 = 180°','되는 조건 5가지: 대변 평행 / 대변 길이 / 대각 / 대각선 이등분 / 한 쌍이 평행하고 길이 같음','직사각형: 네 각이 같다, 대각선 길이가 같다','마름모: 네 변이 같다, 대각선이 수직 / 정사각형: 둘 다'],f:'대각선 교점 O → 넓이가 같은 삼각형 4개<br>내부의 점 P → △PAB + △PCD = ½ □ABCD',t:'<b>각의 이등분선 + 평행선</b>이 보이면 엇각으로 <b>이등변삼각형</b>을 찾아요. ‘한 쌍이 평행하고 다른 한 쌍의 길이가 같다’는 등변사다리꼴 반례 때문에 조건이 아니에요.',w:'2025 기말 기출은 확인되지 않았어요. 중간에서 삼각형까지 나갔으니 기말은 사각형부터일 가능성이 높아요. <b>범위표로 꼭 확인</b>하세요.'},
 sim:{k:['닮음 기호 ∽, 꼭짓점은 <b>대응하는 순서</b>대로','닮음 조건: SSS, SAS, AA','닮음비 m : n → 넓이비 m² : n², 부피비 m³ : n³','DE ∥ BC → AD : AB = AE : AC = DE : BC','중점연결정리: MN ∥ BC, MN = ½ BC'],f:'무게중심: 중선을 2 : 1로 나눔, 삼각형을 넓이가 같은 6개로<br>직각삼각형(AH ⊥ BC): AB² = BH·BC, AC² = CH·CB, AH² = BH·CH',t:'<b>AD : DB ≠ DE : BC</b>. DE와 비교할 때는 반드시 AD : <b>AB</b>예요.',w:'닮음은 기말 핵심 단원이 될 가능성이 커요. 평행선과 선분의 비, 무게중심 넓이 문제가 단골이에요.'},
 pyth:{k:['직각삼각형: a² + b² = c² (c는 빗변)','역: (가장 긴 변)² = (나머지 두 변의 제곱의 합)이면 직각삼각형','자주 나오는 세 수: (3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25)와 그 배수','세 변 위 정사각형: 작은 둘의 넓이 합 = 큰 것'],f:'c² = a² + b²<br>b² = c² − a²',t:'길이를 그냥 더하거나 빼면 안 돼요. <b>제곱해서</b> 더하고 빼요. 마지막에 제곱한 값을 답으로 쓰지 않았는지 확인!',w:'계산형 문제가 많아 <b>확보 구간</b>이에요. 세 수 묶음을 외워 두면 시간을 아껴요.'}};
-function vLearn(){return `<div class="row" style="justify-content:space-between"><h2>개념노트</h2><div class="chips">${[...S.range,...UO.filter(u=>!S.range.includes(u))].map(u=>`<a class="chip" style="text-decoration:none;color:inherit" href="#learn" data-jump="u-${u}">${UN[u]}</a>`).join('')}</div></div><p class="sub">시험 범위 단원이 먼저 나와요. 부모님이 설명해 줄 때도 이 공식·함정 칸을 같이 보면 좋아요.</p>`+[...S.range,...UO.filter(u=>!S.range.includes(u))].map(u=>{const n=NOTES[u],m=umast(u);return`<section class="unit" id="u-${u}"><div class="row" style="justify-content:space-between"><h3 style="font-size:26px">${UN[u]} ${S.range.includes(u)?'<span class="tag">시험 범위</span>':''}</h3><div class="row"><span class="sub">숙련도 ${m===null?'아직 기록 없음':m+'%'}</span><a class="btn pri" href="#practice?${G.find(g=>g.u===u).id}">이 단원 풀기</a></div></div>
-<div class="cols"><div><b>핵심 개념</b><ul class="tight">${n.k.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><div class="formula"><b>공식</b><br>${n.f}</div><div class="trap" style="margin-top:10px"><b>함정</b><br>${n.t}</div></div><div><b>위례중 출제 포인트</b><p>${n.w}</p><p class="sub">유형: ${G.filter(g=>g.u===u).map(g=>g.n.replace('★ ','')).join(' · ')}</p></div></div></section>`}).join('')}
+/* 쉬운 설명: 쉬운 말 → 손으로 → 숫자 예시 → 빈칸 풀이(점점 비우기) → 기초 확인 → 설명해 보기. [[..]]는 빈칸이 될 수 있는 자리 */
+const EZ={
+case:{one:'경우의 수 = 빠짐없이, 겹치지 않게 세기',
+ w:[['합의 법칙','‘<b>또는</b>’이면 더하기 (떡볶이 3종 또는 라면 2종 → 5가지)'],['곱의 법칙','‘<b>그리고·잇달아</b>’면 곱하기 (윗옷 3벌, 바지 2벌 → 6가지)'],['한 줄로 세우기','첫 자리 고르고, 남은 사람 중 다음 자리… 하나씩 줄여 가며 곱하기'],['자격이 같다','뽑는 순서가 상관없어요 → 겹친 만큼 나누기']],
+ hand:'동전 2개를 직접 던지고 (앞,앞) (앞,뒤) (뒤,앞) (뒤,뒤)를 적어 봐요. 4가지 = 2 × 2. 윗옷 3벌과 바지 2벌을 그림으로 그려 선으로 이으면 선이 6개예요.',
+ ex:['A, B, C 세 명을 한 줄로 세우면','첫째 자리: 3명 중 하나 → 3가지','둘째 자리: 남은 2명 중 하나 → 2가지','셋째 자리: 남은 1명 → 1가지','3 × 2 × 1 = 6. 직접 써 보면 ABC, ACB, BAC, BCA, CAB, CBA로 정말 6개!'],
+ q:'5명 중 회장 1명, 부회장 1명을 뽑는 경우의 수는?',s:['회장은 5명 중 하나 → [[5]]가지','부회장은 회장을 뺀 [[4]]명 중 하나','둘 다 정해야 하니까 [[곱하기]]','5 × 4 = [[20]]가지'],
+ base:[['2 × 3 × 4 = ?','24'],['1부터 10까지 짝수는 몇 개?','5개']],
+ say:'“또는”일 때는 더하고 “그리고”일 때는 곱하는 이유를 옷 고르기 예로 설명해 볼래?'},
+prob:{one:'확률 = 원하는 경우 ÷ 전체 경우',
+ w:[['확률','전체 중에서 원하는 게 나올 비율 (분수로 써요)'],['사건','“짝수가 나온다”처럼 일어나길 바라는 일'],['적어도 한 번','“한 번도 안 됨”만 빼면 돼요 → 1 − (한 번도 안 될 확률)'],['또는 / 그리고','또는 → 더하기, 동시에(그리고) → 곱하기']],
+ hand:'주사위를 굴리기 전에 “짝수는 2, 4, 6 → 3가지, 전체 6가지”라고 말하고 3/6 = 1/2을 확인해요. 6×6 표를 직접 그려서 두 눈의 합이 7인 칸을 색칠하면 6칸 → 6/36이에요.',
+ ex:['동전 2개를 던져 적어도 한 개가 앞면일 확률','전체: (앞앞) (앞뒤) (뒤앞) (뒤뒤) → 4가지','하나도 앞면이 아님: (뒤뒤) 1가지 → 1/4','적어도 하나 앞면 = 1 − 1/4 = 3/4','직접 세어도 (앞앞) (앞뒤) (뒤앞) 3가지 → 3/4로 같아요!'],
+ q:'주사위 한 개를 던져 3의 배수가 나올 확률은?',s:['전체 경우: [[6]]가지','3의 배수: 3, [[6]] → [[2]]가지','확률 = 2 ÷ 6 = [[1/3]]'],
+ base:[['2/6을 약분하면?','1/3'],['1 − 1/4 = ?','3/4']],
+ say:'확률이 1보다 클 수 없는 이유를 말해 볼래?'},
+tri:{one:'이등변삼각형은 반으로 접으면 딱 겹치는 삼각형. 외심은 꼭짓점에서, 내심은 변에서 거리가 같은 점',
+ w:[['이등변삼각형','두 변 길이가 같아요 → 반으로 접으면 겹쳐서 두 밑각도 같아요'],['외심 O','삼각형 <b>바깥</b>을 감싸는 원의 중심. 세 <b>꼭짓점</b>까지 거리가 같아요'],['내심 I','삼각형 <b>안</b>에 꼭 맞는 원의 중심. 세 <b>변</b>까지 거리가 같아요'],['RHS 합동','직각삼각형 둘이 빗변이 같고 다른 한 변도 같으면 똑같은 모양']],
+ hand:'종이로 이등변삼각형을 오려 반으로 접어 봐요. 두 밑각이 겹치고, 접힌 선이 밑변을 직각으로 반 나누는 게 보여요.',
+ ex:['∠A = 50°일 때','외심이면 ∠BOC = 2 × 50° = 100°','내심이면 ∠BIC = 90° + 50° ÷ 2 = 115°','외우는 말: <b>바깥(외)은 두 배, 안(내)은 90 더하기 반</b>'],
+ q:'AB = AC인 이등변삼각형에서 ∠A = 40°일 때 ∠B는?',s:['삼각형 세 각의 합은 [[180°]]','∠B와 ∠C는 크기가 [[같다]]','∠B + ∠C = 180° − 40° = [[140°]]','∠B = 140° ÷ 2 = [[70°]]'],
+ base:[['삼각형 세 각의 합은?','180°'],['맞꼭지각의 크기는?','서로 같다']],
+ say:'외심과 내심이 어떻게 다른지 “원”을 그려 가며 설명해 볼래?'},
+quad:{one:'평행사변형은 마주 보는 변끼리 평행한 사각형. 마주 보는 것끼리는 다 같아요',
+ w:[['대변','마주 보는 변'],['대각','마주 보는 각'],['대각선이 서로를 이등분','두 대각선이 서로의 <b>한가운데</b>에서 만나요'],['이웃한 두 각','옆에 붙은 두 각 → 합이 180°']],
+ hand:'종이에 평행사변형을 그려 오리고, 대각선 하나를 따라 잘라 두 삼각형을 겹쳐 봐요. 딱 겹치니까 마주 보는 변과 각이 같아요. 대각선 두 개를 그려 자로 재면 만나는 점에서 반씩 나뉘어요.',
+ ex:['평행사변형 ABCD에서 ∠A = 70°이면','∠C는 ∠A와 마주 보니까 70°','∠B는 ∠A 옆이니까 180° − 70° = 110°','∠D도 110°. 확인: 70 + 110 + 70 + 110 = 360° ✓'],
+ q:'평행사변형의 대각선 AC = 12, BD = 8이고 두 대각선이 만나는 점이 O일 때 AO + BO는?',s:['대각선은 서로를 [[이등분]]','AO = 12 ÷ 2 = [[6]]','BO = 8 ÷ 2 = [[4]]','AO + BO = [[10]]'],
+ base:[['평행선에서 엇각의 크기는?','같다'],['사각형 네 각의 합은?','360°']],
+ say:'직사각형과 마름모는 평행사변형과 어떤 점이 같고 어떤 점이 다른지 말해 볼래?'},
+sim:{one:'닮음 = 사진 확대·축소. 모양은 같고 크기만 달라요',
+ w:[['닮음 ∽','확대·축소해서 겹칠 수 있는 두 도형'],['대응변','확대 전과 후에서 <b>같은 자리</b>에 있는 짝꿍 변'],['닮음비','몇 배로 커졌는지 (작은 것 : 큰 것)'],['AA 닮음','각 두 개가 같으면 모양이 같아요 → 닮음'],['무게중심','삼각형을 손가락 하나로 받칠 수 있는 점']],
+ hand:'휴대폰 사진을 두 손가락으로 2배 확대해 봐요. 모양은 그대로, 길이만 2배예요. 모눈종이에 1×1과 2×2 정사각형을 그려 칸을 세면 1칸 → 4칸, 넓이는 2배가 아니라 <b>4배</b>예요.',
+ ex:['닮음비가 1 : 2인 두 도형','길이: 1 → 2, 그래서 1 : 2','넓이: 1 × 1 = 1 → 2 × 2 = 4, 그래서 1 : 4','부피: 1 × 1 × 1 = 1 → 2 × 2 × 2 = 8, 그래서 1 : 8','규칙: 길이는 그대로, 넓이는 제곱, 부피는 세제곱'],
+ q:'DE ∥ BC이고 AD = 2, DB = 4, BC = 9일 때 DE는?',s:['작은 삼각형 ADE와 큰 삼각형 ABC는 [[닮음]]','큰 삼각형의 변 AB = 2 + 4 = [[6]] (DB가 아니에요!)','AD : AB = 2 : 6 = [[1 : 3]]','DE = 9 ÷ 3 = [[3]]'],
+ base:[['2 : 3 = x : 9에서 x는?','6'],['4 : 6을 가장 간단히 하면?','2 : 3']],
+ say:'닮음비가 2배일 때 넓이가 왜 4배가 되는지 모눈종이 그림으로 설명해 볼래?'},
+pyth:{one:'직각삼각형에서 짧은 두 변을 각각 제곱해 더하면 가장 긴 변(빗변)의 제곱',
+ w:[['빗변','직각 맞은편에 있는 <b>가장 긴 변</b>'],['a² + b² = c²','짧은 변² + 짧은 변² = 빗변²'],['제곱','같은 수를 두 번 곱하기 (3² = 9)'],['√ (루트)','제곱하기 전의 수로 되돌리기 (√25 = 5)']],
+ hand:'모눈종이에 가로 3칸, 세로 4칸인 직각삼각형을 그리고 각 변에 정사각형을 붙여 봐요. 9칸 + 16칸 = 25칸. 자로 빗변을 재면 5칸이에요.',
+ ex:['짧은 두 변이 6, 8이면','제곱하기: 36, 64','더하기: 36 + 64 = 100 (빗변의 제곱)','빗변 = √100 = 10','(6, 8, 10)은 (3, 4, 5)를 2배 한 묶음이에요!'],
+ q:'빗변이 13, 한 변이 5인 직각삼각형의 나머지 한 변은?',s:['빗변을 알고 있으면 제곱해서 [[빼기]]','13² − 5² = 169 − [[25]] = [[144]]','나머지 변 = √144 = [[12]]'],
+ base:[['7² = ?','49'],['√81 = ?','9'],['√8을 간단히 하면?','2√2']],
+ say:'길이를 그냥 더하면 안 되고 제곱해서 더해야 하는 이유를 모눈종이 그림으로 말해 볼래?'}};
+const LZ={};const STG=['','따라 쓰기','한 칸 비우기','두 칸 비우기','혼자 풀기'];
+const blankBtn=a=>`<button class="blank" data-bl="${esc(a)}" aria-label="눌러서 답 보기">?</button>`;
+function fillHTML(u){const e=EZ[u],st=LZ[u]||1,n=e.s.join('').split('[[').length-1,nb=st===1?0:st===2?1:st===3?2:n;let i=0;
+  return `<div class="chips" role="group" aria-label="풀이 단계">${[1,2,3,4].map(k=>`<button class="chip ${k===st?'on':''}" data-st="${k}" data-u="${u}">${k}. ${STG[k]}</button>`).join('')}</div>
+  <div class="fillbox"><b>${e.q}</b><ol>${e.s.map(l=>`<li>${l.replace(/\[\[(.+?)\]\]/g,(m,x)=>i++>=n-nb?blankBtn(x):`<b class="fillv">${x}</b>`)}</li>`).join('')}</ol></div>
+  <p class="sub">${st===1?'공책에 풀이를 그대로 따라 써요. 다 쓰면 2단계로!':st===4?'빈칸을 공책에 먼저 채운 뒤 눌러서 확인해요.':'빈칸에 들어갈 말을 먼저 말하고, 눌러서 확인해요.'}</p>`}
+function ezHTML(u){const e=EZ[u];if(!e)return'';
+  return `<p class="ez1">${e.one}</p>
+  <div class="cols"><div><b class="ezh">① 쉬운 말로 바꾸면</b><table class="ezw">${e.w.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+    <b class="ezh">② 손으로 해 보기 (5분)</b><p style="margin:0">${e.hand}</p></div>
+  <div><b class="ezh">③ 숫자로 먼저 보기</b><ol class="tight">${e.ex.map(x=>`<li>${x}</li>`).join('')}</ol>
+    <b class="ezh">⑤ 막히면 기초부터 확인</b>${e.base.map(b=>`<div style="margin:4px 0">${b[0]} ${blankBtn(b[1])}</div>`).join('')}</div>
+  <div><b class="ezh">④ 풀이 따라 쓰기 → 혼자 풀기</b><div id="fill-${u}">${fillHTML(u)}</div>
+    <b class="ezh">⑥ 아이가 설명해 보기</b><p style="margin:0">“${e.say}”</p><p class="sub">말이 막히는 곳이 아직 모르는 곳이에요. “여기까지는 알았네!”라고 말해 주세요.</p></div></div>`}
+function vLearn(){return `<div class="row" style="justify-content:space-between"><h2>개념노트</h2><div class="chips">${[...S.range,...UO.filter(u=>!S.range.includes(u))].map(u=>`<a class="chip" style="text-decoration:none;color:inherit" href="#learn" data-jump="u-${u}">${UN[u]}</a>`).join('')}</div></div><p class="sub">쉬운 말 → 손으로 → 숫자 예시 → 풀이 따라 쓰기 순서로 봐요. 교과서식 정리·공식·함정은 각 단원 아래에 접어 두었어요.</p>`+[...S.range,...UO.filter(u=>!S.range.includes(u))].map(u=>{const n=NOTES[u],m=umast(u);return`<section class="unit" id="u-${u}"><div class="row" style="justify-content:space-between"><h3 style="font-size:26px">${UN[u]} ${S.range.includes(u)?'<span class="tag">시험 범위</span>':''}</h3><div class="row"><span class="sub">숙련도 ${m===null?'아직 기록 없음':m+'%'}</span><a class="btn pri" href="#practice?${G.find(g=>g.u===u).id}">이 단원 풀기</a></div></div>
+${ezHTML(u)}<details class="ezd"><summary>교과서식 정리 · 공식 · 함정 · 출제 포인트</summary>
+<div class="cols"><div><b>핵심 개념</b><ul class="tight">${n.k.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><div class="formula"><b>공식</b><br>${n.f}</div><div class="trap" style="margin-top:10px"><b>함정</b><br>${n.t}</div></div><div><b>위례중 출제 포인트</b><p>${n.w}</p><p class="sub">유형: ${G.filter(g=>g.u===u).map(g=>g.n.replace('★ ','')).join(' · ')}</p></div></div></details></section>`}).join('')}
 
 /* ---------- 유형연습 ---------- */
 let P={id:null,p:null};
@@ -708,6 +779,8 @@ document.addEventListener('keydown',e=>{if(route()!=='practice'||/INPUT|TEXTAREA
   if(!P.gr&&/^[1-5]$/.test(e.key)){P.pk=+e.key-1;render()}else if(!P.gr&&e.key==='Enter'&&P.pk!==null){e.preventDefault();grade()}else if(!P.gr&&(e.key==='h'||e.key==='H')){P.hint=true;render()}else if(P.gr&&(e.key==='n'||e.key==='N'||e.key==='Enter')){e.preventDefault();newProb(P.id);render()}});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(a){e.preventDefault();document.getElementById(a.dataset.jump)?.scrollIntoView({behavior:'smooth'});return}
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.bl!==undefined){b.textContent=b.classList.toggle('shown')?d.bl:'?';return}
+  if(d.st&&d.u&&EZ[d.u]){LZ[d.u]=+d.st;const f=document.getElementById('fill-'+d.u);if(f)f.innerHTML=fillHTML(d.u);return}
   if(d.g){newProb(d.g);render();if(innerWidth<760)scrollTo(0,0)}
   else if(d.c!==undefined&&!P.gr){P.pk=+d.c;render()}
   else if(b.id==='bh'){P.hint=true;render()}
