@@ -1168,8 +1168,25 @@ if(WEB){setTimeout(()=>{if(AU){setSV('saving','기록 맞추는 중…');syncNow
   setInterval(()=>{if(AU&&document.visibilityState==='visible')syncNow()},20000);
   document.addEventListener('visibilitychange',()=>{if(AU&&document.visibilityState==='visible')syncNow()});addEventListener('online',()=>{if(AU)syncNow()})}
 
+/* ---------- 새 버전 자동 확인 (GitHub Pages 주소에서만) ---------- */
+const APP_VER='2026-12-14b';
+(()=>{if(!WEB||!/^https?:/.test(location.protocol))return;
+  const busyNow=()=>E.st==='run'||A.busy||A.phase==='crop'||A.phase==='confirm'||/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'');
+  const go=v=>{try{sessionStorage.setItem('m22ver',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)};
+  let shown=false;
+  async function check(first){try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    const v=((await r.text()).match(/const APP_VER='([^']+)'/)||[])[1];if(!v||v===APP_VER)return;
+    let tried=null;try{tried=sessionStorage.getItem('m22ver')}catch(e){}if(tried===v)return; /* 같은 버전으로 이미 새로고침했으면 반복하지 않기 */
+    if(first&&!busyNow()){go(v);return}
+    if(shown)return;shown=true;const d=document.createElement('div');
+    d.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:99;background:#0b6fb8;color:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:15px';
+    d.innerHTML='<span>앱이 새로 바뀌었어요</span><button class="btn" style="background:#fff;color:#0b6fb8;border:0">새 버전으로</button>';
+    d.querySelector('button').onclick=()=>go(v);document.body.appendChild(d)}catch(e){}}
+  check(true);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check(false)});setInterval(()=>check(false),30*60e3)})();
+
 render();
 }
+
 </script>
 </body>
 </html>
